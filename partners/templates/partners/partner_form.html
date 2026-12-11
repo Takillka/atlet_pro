@@ -1,0 +1,66 @@
+{% extends 'partners/base.html' %}
+{% block title %}{{ page_title }} — Атлет Про{% endblock %}
+{% block header %}{{ page_title }}{% endblock %}
+
+{% block content %}
+    <form method="post" id="partner_form" class="partner_form" novalidate>
+        {% csrf_token %}
+        <div class="form_grid">
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                <div>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <div class="error_hint">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form_buttons">
+            <a class="btn" id="back_button" href="{% url 'partners:partner_list' %}">Назад</a>
+            <button type="submit" class="btn btn_accent">Сохранить</button>
+        </div>
+    </form>
+
+    <div class="modal_backdrop" id="leave_modal" hidden>
+        <div class="modal" role="dialog" aria-labelledby="leave_title">
+            <div class="message_title" id="leave_title">
+                <span aria-hidden="true">⚠</span> Предупреждение
+            </div>
+            <p>На странице есть несохранённые изменения.
+               Если уйти, они будут потеряны.
+               Вернуться к списку партнёров без сохранения?</p>
+            <div class="form_buttons">
+                <button type="button" class="btn" id="stay_button">Остаться</button>
+                <a class="btn btn_accent" href="{% url 'partners:partner_list' %}">
+                    Уйти без сохранения
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Поля с ошибками подсвечиваются красной рамкой
+document.querySelectorAll('.error_hint').forEach(function (hint) {
+    var input = hint.parentElement.querySelector('input, select');
+    if (input) { input.classList.add('input_error'); }
+});
+
+var form = document.getElementById('partner_form');
+var form_changed = false;
+form.addEventListener('input', function () { form_changed = true; });
+
+// При несохранённых изменениях кнопка «Назад» сначала показывает предупреждение
+document.getElementById('back_button').addEventListener('click', function (event) {
+    if (form_changed) {
+        event.preventDefault();
+        document.getElementById('leave_modal').hidden = false;
+    }
+});
+document.getElementById('stay_button').addEventListener('click', function () {
+    document.getElementById('leave_modal').hidden = true;
+});
+</script>
+{% endblock %}

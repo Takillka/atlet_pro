@@ -1,0 +1,69 @@
+{% extends 'partners/base.html' %}
+
+{% block title %}Атлет Про — Калькулятор{% endblock %}
+{% block header %}Калькулятор материалов{% endblock %}
+
+{% block content %}
+<h2 class="content_heading">Расчёт необходимого материала</h2>
+<p class="content_description">Введите параметры, чтобы узнать, сколько материала потребуется на партию.</p>
+
+<div class="partner_form" style="max-width: 600px;">
+    <form method="post">
+        {% csrf_token %}
+        <div class="form_grid">
+            <label for="id_product_type">Тип продукции</label>
+            <div>
+                <select name="product_type" id="id_product_type" class="form_input" required>
+                    <option value="">-- Выберите --</option>
+                    {% for pt in product_types %}
+                        <option value="{{ pt.id }}" {% if request.POST.product_type == pt.id|stringformat:"s" %}selected{% endif %}>{{ pt.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <label for="id_material_type">Тип материала</label>
+            <div>
+                <select name="material_type" id="id_material_type" class="form_input" required>
+                    <option value="">-- Выберите --</option>
+                    {% for mt in material_types %}
+                        <option value="{{ mt.id }}" {% if request.POST.material_type == mt.id|stringformat:"s" %}selected{% endif %}>{{ mt.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <label for="id_quantity">Количество продукции (шт.)</label>
+            <div>
+                <input type="number" name="quantity" id="id_quantity" class="form_input" min="1" value="{{ request.POST.quantity }}" required>
+            </div>
+
+            <label for="id_param1">Параметр продукции 1</label>
+            <div>
+                <input type="number" step="0.01" name="param1" id="id_param1" class="form_input" value="{{ request.POST.param1 }}" required>
+            </div>
+
+            <label for="id_param2">Параметр продукции 2</label>
+            <div>
+                <input type="number" step="0.01" name="param2" id="id_param2" class="form_input" value="{{ request.POST.param2 }}" required>
+            </div>
+        </div>
+
+        <div class="form_buttons">
+            <button type="submit" class="btn btn_accent">Рассчитать</button>
+        </div>
+    </form>
+</div>
+
+{% if result is not None %}
+    <div class="message {% if result == -1 %}message_error{% else %}message_info{% endif %}" style="margin-top: 20px;">
+        <span class="message_icon" aria-hidden="true">{% if result == -1 %}✖{% else %}ℹ{% endif %}</span>
+        <div>
+            <div class="message_title">Результат</div>
+            {% if result == -1 %}
+                Ошибка расчёта. Проверьте, что типы выбраны верно, а числа больше нуля.
+            {% else %}
+                Необходимое количество материала: <strong>{{ result }}</strong> ед.
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

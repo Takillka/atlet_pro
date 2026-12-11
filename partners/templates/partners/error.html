@@ -1,0 +1,17 @@
+{% extends 'partners/base.html' %}
+
+{% block title %}Ошибка — Атлет Про{% endblock %}
+{% block header %}Ошибка{% endblock %}
+
+{% block content %}
+    <div class="message message_error" role="alert">
+        <span class="message_icon" aria-hidden="true">✖</span>
+        <div>
+            <div class="message_title">Ошибка</div>
+            <div>{{ error_text }}</div>
+        </div>
+    </div>
+    <a class="btn" href="{% url 'partners:partner_list' %}">
+        Вернуться к списку партнёров
+    </a>
+{% endblock %}

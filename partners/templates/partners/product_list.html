@@ -1,0 +1,38 @@
+{% extends 'partners/base.html' %}
+
+{% block title %}Атлет Про — Продукция{% endblock %}
+{% block header %}Продукция{% endblock %}
+
+{% block content %}
+<h2 class="content_heading">Каталог продукции</h2>
+<p class="content_description">Спортивный инвентарь, производимый компанией.</p>
+
+<div class="table_wrap">
+    <table class="sales_table">
+        <thead>
+            <tr>
+                <th>Артикул</th>
+                <th>Наименование</th>
+                <th>Тип продукции</th>
+                <th>Материал</th>
+                <th class="cell_number">Мин. цена</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+                <tr>
+                    <td>{{ product.article }}</td>
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.product_type.name }}</td>
+                    <td>{{ product.material_type.name }}</td>
+                    <td class="cell_number">{{ product.min_partner_price }} ₽</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="empty_text">Продукция пока не добавлена.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Атлет Про{% endblock %}</title>
+
+    <link rel="icon" href="{% static 'partners/icon.ico' %}">
+    <link rel="stylesheet" href="{% static 'partners/style.css' %}">
+</head>
+<body>
+
+<header class="page_header">
+    <img class="page_logo"
+         src="{% static 'partners/logo.png' %}"
+         alt="Атлет Про">
+
+    <h1 class="page_title">{% block header %}Атлет Про{% endblock %}</h1>
+
+    <div class="header_actions">
+        {% block header_actions %}{% endblock %}
+    </div>
+</header>
+
+<nav class="top_navigation">
+    <a href="{% url 'partners:partner_list' %}"
+       class="nav_link {% if request.resolver_match.url_name == 'partner_list' %}active{% endif %}">
+        Партнёры
+    </a>
+</nav>
+
+<main class="page_content">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message message_{{ message.tags }}" role="alert">
+                <span class="message_icon" aria-hidden="true">
+                    {% if message.tags == 'error' %}✖
+                    {% elif message.tags == 'warning' %}⚠
+                    {% else %}ℹ{% endif %}
+                </span>
+                <div>
+                    <div class="message_title">
+                        {% if message.tags == 'error' %}Ошибка
+                        {% elif message.tags == 'warning' %}Предупреждение
+                        {% else %}Информация{% endif %}
+                    </div>
+                    {{ message }}
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+</main>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* Базовые настройки */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #FFFFFF;
+    color: #222222;
+}
+
+/* Шапка */
+.page_header {
+    background-color: #F4E8D3;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #C9BFAE;
+}
+
+.page_logo {
+    height: 50px;
+    margin-right: 15px;
+}
+
+.page_title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Меню */
+.top_navigation {
+    background-color: #F8F3EA;
+    padding: 10px 30px;
+    border-bottom: 1px solid #C9BFAE;
+}
+
+.nav_link {
+    text-decoration: none;
+    color: #222222;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+.nav_link.active {
+    color: #67BA80;
+}
+
+/* Контент */
+.page_content {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Карточки партнеров */
+.partner_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.partner_card {
+    border: 1px solid #C9BFAE;
+    border-radius: 8px;
+    padding: 20px;
+    width: 300px;
+    background: #FFF;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.partner_name {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.partner_discount {
+    color: #67BA80;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #C9BFAE;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #222222;
+    background: #FFF;
+    cursor: pointer;
+}
+
+.btn_accent {
+    background-color: #67BA80;
+    color: #FFF;
+    border-color: #67BA80;
+}
